@@ -1,0 +1,98 @@
+{
+  "schema": "folio-chair-aero05-metrics/v1",
+  "source": {
+    "filename": "aero05_cad_master.glb",
+    "step_filename": "aero05_master.step",
+    "step_bytes": 5737795,
+    "sha256": "b45e53ce5c351bb45915aba7885e8929c78232943f0d520b9e6f75c92ecc3787",
+    "redistribution_rights": "clean-room-original-cad"
+  },
+  "before": {
+    "bytes": 37584536,
+    "triangles": 784734,
+    "vertices": 648796,
+    "meshes": 21,
+    "materials": 18,
+    "images": 0,
+    "duplicate_images": 0,
+    "texture_bytes": 0,
+    "hygiene": {
+      "nonunit_normals": 0,
+      "zero_normals": 0,
+      "nonunit_tangents": 0,
+      "degenerate_tris": 5004,
+      "opposing_normal_tris": 21
+    },
+    "bounds_m": {
+      "min": [
+        -0.3516,
+        0.0,
+        -0.2987
+      ],
+      "max": [
+        0.3509,
+        1.2437,
+        0.364
+      ],
+      "size": [
+        0.7025,
+        1.2437,
+        0.6627
+      ]
+    }
+  },
+  "after": {
+    "filename": "aero05_optimized.glb",
+    "sha256": "5a230ae5dc1a50afbeb26f8fa6099363749827f7b7207ce42d05b644e688825f",
+    "ao_sha256": "d5d4e471e71052f2f7b598f6828a416e458a67d62cfe8788d1f4a0fbcd0b7aa7",
+    "bytes": 6167300,
+    "ao_bytes": 1288016,
+    "triangles": 61240,
+    "triangles_all_variants": 72470,
+    "vertices": 86662,
+    "meshes": 21,
+    "materials": 21,
+    "images": 1,
+    "duplicate_images": 0,
+    "texture_bytes": 1288016,
+    "hygiene": {
+      "nonunit_normals": 0,
+      "zero_normals": 0,
+      "nonunit_tangents": 0,
+      "degenerate_tris": 0,
+      "opposing_normal_tris": 0
+    },
+    "z_fighting": {
+      "same_facing_under_0_5mm": 2,
+      "same_facing_exact_under_0_05mm": 0,
+      "opposite_facing_flush_under_0_5mm": 279,
+      "same_facing_pairs": {
+        "Base_Arch vs Base_Arch": 2
+      }
+    },
+    "surface_competition_hit_px": 1,
+    "bounds_m": {
+      "min": [
+        -0.3441,
+        0.0001,
+        -0.2919
+      ],
+      "max": [
+        0.3435,
+        1.2437,
+        0.3569
+      ],
+      "size": [
+        0.6876,
+        1.2437,
+        0.6488
+      ]
+    }
+  },
+  "deltas": {
+    "bytes_reduction_pct": 83.59,
+    "triangles_reduction_pct": 92.2,
+    "zfight_exact_before": 0,
+    "zfight_exact_after": 0
+  }
+}
