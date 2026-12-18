@@ -1,35 +1,35 @@
 // Clean-room calibrated corporate finishes & procedural micro-detail textures for Aero 05
 
 export const SEAT_COLOURS = [
-  { hex: "#343638", pl: "Antracyt", en: "Anthracite", linearTint: [0.204, 0.212, 0.220] },
-  { hex: "#8d573f", pl: "Terakota", en: "Terracotta", linearTint: [0.553, 0.341, 0.247] },
-  { hex: "#d4c7af", pl: "Len", en: "Linen", linearTint: [0.831, 0.780, 0.686] },
-  { hex: "#b18c5a", pl: "Karmel", en: "Caramel", linearTint: [0.694, 0.549, 0.353] },
-  { hex: "#707c61", pl: "Oliwka", en: "Olive", linearTint: [0.439, 0.486, 0.380] },
-  { hex: "#335761", pl: "Petrol", en: "Petrol", linearTint: [0.200, 0.341, 0.380] },
+  { hex: "#343638", en: "Anthracite", linearTint: [0.204, 0.212, 0.220] },
+  { hex: "#8d573f", en: "Terracotta", linearTint: [0.553, 0.341, 0.247] },
+  { hex: "#d4c7af", en: "Linen", linearTint: [0.831, 0.780, 0.686] },
+  { hex: "#b18c5a", en: "Caramel", linearTint: [0.694, 0.549, 0.353] },
+  { hex: "#707c61", en: "Olive", linearTint: [0.439, 0.486, 0.380] },
+  { hex: "#335761", en: "Petrol", linearTint: [0.200, 0.341, 0.380] },
 ];
 
 export const MESH_COLOURS = [
-  { hex: "#343a39", pl: "Grafit", en: "Graphite", color: [0.176, 0.196, 0.212], sheenColor: [0.46, 0.50, 0.56], openness: 0.48 },
-  { hex: "#c8ccd1", pl: "Srebrna Mgła", en: "Mineral Mist", color: [0.745, 0.768, 0.796], sheenColor: [0.94, 0.96, 0.98], openness: 0.46 },
-  { hex: "#1b1e22", pl: "Obsydian", en: "Obsidian", color: [0.090, 0.098, 0.114], sheenColor: [0.34, 0.37, 0.42], openness: 0.48 },
-  { hex: "#455d70", pl: "Łupek", en: "Slate Blue", color: [0.245, 0.325, 0.400], sheenColor: [0.54, 0.66, 0.76], openness: 0.48 },
-  { hex: "#8e8275", pl: "Taupe", en: "Warm Taupe", color: [0.502, 0.459, 0.412], sheenColor: [0.75, 0.71, 0.66], openness: 0.46 },
-  { hex: "#2f473c", pl: "Głęboka Sosna", en: "Deep Pine", color: [0.180, 0.275, 0.231], sheenColor: [0.46, 0.58, 0.52], openness: 0.48 },
+  { hex: "#343a39", en: "Graphite", color: [0.176, 0.196, 0.212], sheenColor: [0.46, 0.50, 0.56], openness: 0.48 },
+  { hex: "#c8ccd1", en: "Mineral Mist", color: [0.745, 0.768, 0.796], sheenColor: [0.94, 0.96, 0.98], openness: 0.46 },
+  { hex: "#1b1e22", en: "Obsidian", color: [0.090, 0.098, 0.114], sheenColor: [0.34, 0.37, 0.42], openness: 0.48 },
+  { hex: "#455d70", en: "Slate Blue", color: [0.245, 0.325, 0.400], sheenColor: [0.54, 0.66, 0.76], openness: 0.48 },
+  { hex: "#8e8275", en: "Warm Taupe", color: [0.502, 0.459, 0.412], sheenColor: [0.75, 0.71, 0.66], openness: 0.46 },
+  { hex: "#2f473c", en: "Deep Pine", color: [0.180, 0.275, 0.231], sheenColor: [0.46, 0.58, 0.52], openness: 0.48 },
 ];
 
 export const FRAME_COLOURS = [
-  { hex: "#24282a", pl: "Czerń", en: "Obsidian", color: [0.135, 0.145, 0.158], roughness: 0.46, metallic: 0.04, clearcoat: 0.08, clearcoatRoughness: 0.44, pattern: "polymer", tileScale: 12.0, normalStrength: 0.15, albedoVar: 0.02, roughVar: 0.03 },
-  { hex: "#eceae5", pl: "Porcelana", en: "Porcelain", color: [0.878, 0.871, 0.847], roughness: 0.44, metallic: 0.0, clearcoat: 0.10, clearcoatRoughness: 0.40, pattern: "polymer", tileScale: 12.0, normalStrength: 0.14, albedoVar: 0.015, roughVar: 0.025 },
-  { hex: "#545a60", pl: "Grafit", en: "Anodized Graphite", color: [0.295, 0.314, 0.341], roughness: 0.32, metallic: 0.78, clearcoat: 0.0, clearcoatRoughness: 0.35, pattern: "brushed", tileScale: 10.0, normalStrength: 0.14, albedoVar: 0.025, roughVar: 0.04 },
-  { hex: "#9aa2aa", pl: "Tytan", en: "Brushed Titanium", color: [0.608, 0.635, 0.667], roughness: 0.28, metallic: 0.86, clearcoat: 0.0, clearcoatRoughness: 0.30, pattern: "brushed", tileScale: 10.0, normalStrength: 0.14, albedoVar: 0.02, roughVar: 0.04 },
+  { hex: "#24282a", en: "Obsidian", color: [0.135, 0.145, 0.158], roughness: 0.46, metallic: 0.04, clearcoat: 0.08, clearcoatRoughness: 0.44, pattern: "polymer", tileScale: 12.0, normalStrength: 0.15, albedoVar: 0.02, roughVar: 0.03 },
+  { hex: "#eceae5", en: "Porcelain", color: [0.878, 0.871, 0.847], roughness: 0.44, metallic: 0.0, clearcoat: 0.10, clearcoatRoughness: 0.40, pattern: "polymer", tileScale: 12.0, normalStrength: 0.14, albedoVar: 0.015, roughVar: 0.025 },
+  { hex: "#545a60", en: "Anodized Graphite", color: [0.295, 0.314, 0.341], roughness: 0.32, metallic: 0.78, clearcoat: 0.0, clearcoatRoughness: 0.35, pattern: "brushed", tileScale: 10.0, normalStrength: 0.14, albedoVar: 0.025, roughVar: 0.04 },
+  { hex: "#9aa2aa", en: "Brushed Titanium", color: [0.608, 0.635, 0.667], roughness: 0.28, metallic: 0.86, clearcoat: 0.0, clearcoatRoughness: 0.30, pattern: "brushed", tileScale: 10.0, normalStrength: 0.14, albedoVar: 0.02, roughVar: 0.04 },
 ];
 
 export const BASE_FINISHES = [
-  { hex: "#c8cdd3", pl: "Aluminium", en: "Brushed Aluminum", color: [0.776, 0.796, 0.820], roughness: 0.24, metallic: 0.93, clearcoat: 0.0, clearcoatRoughness: 0.3, pattern: "brushed", tileScale: 8.0, normalStrength: 0.13, albedoVar: 0.02, roughVar: 0.04 },
-  { hex: "#e5e9ee", pl: "Chrom", en: "Polished Chrome", color: [0.894, 0.910, 0.933], roughness: 0.10, metallic: 0.98, clearcoat: 0.0, clearcoatRoughness: 0.1, pattern: "polymer", tileScale: 6.0, normalStrength: 0.03, albedoVar: 0.005, roughVar: 0.01 },
-  { hex: "#24282a", pl: "Czerń mat", en: "Matte Obsidian", color: [0.133, 0.145, 0.165], roughness: 0.42, metallic: 0.22, clearcoat: 0.06, clearcoatRoughness: 0.42, pattern: "polymer", tileScale: 12.0, normalStrength: 0.15, albedoVar: 0.02, roughVar: 0.03 },
-  { hex: "#a78e70", pl: "Brąz satyna", en: "Warm Satin Bronze", color: [0.655, 0.557, 0.439], roughness: 0.27, metallic: 0.88, clearcoat: 0.0, clearcoatRoughness: 0.25, pattern: "brushed", tileScale: 8.0, normalStrength: 0.14, albedoVar: 0.02, roughVar: 0.04 },
+  { hex: "#c8cdd3", en: "Brushed Aluminum", color: [0.776, 0.796, 0.820], roughness: 0.24, metallic: 0.93, clearcoat: 0.0, clearcoatRoughness: 0.3, pattern: "brushed", tileScale: 8.0, normalStrength: 0.13, albedoVar: 0.02, roughVar: 0.04 },
+  { hex: "#e5e9ee", en: "Polished Chrome", color: [0.894, 0.910, 0.933], roughness: 0.10, metallic: 0.98, clearcoat: 0.0, clearcoatRoughness: 0.1, pattern: "polymer", tileScale: 6.0, normalStrength: 0.03, albedoVar: 0.005, roughVar: 0.01 },
+  { hex: "#24282a", en: "Matte Obsidian", color: [0.133, 0.145, 0.165], roughness: 0.42, metallic: 0.22, clearcoat: 0.06, clearcoatRoughness: 0.42, pattern: "polymer", tileScale: 12.0, normalStrength: 0.15, albedoVar: 0.02, roughVar: 0.03 },
+  { hex: "#a78e70", en: "Warm Satin Bronze", color: [0.655, 0.557, 0.439], roughness: 0.27, metallic: 0.88, clearcoat: 0.0, clearcoatRoughness: 0.25, pattern: "brushed", tileScale: 8.0, normalStrength: 0.14, albedoVar: 0.02, roughVar: 0.04 },
 ];
 
 export function buildRendererConfig(state) {

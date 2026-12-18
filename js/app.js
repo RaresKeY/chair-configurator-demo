@@ -1,4 +1,4 @@
-// Clean-room interactive UI & WebGL2 controller for Aero 05 Konfigurator 3D Demo
+// Clean-room interactive UI & WebGL2 controller for Aero 05 3D Configurator Demo
 
 import {
   SEAT_COLOURS,
@@ -6,9 +6,9 @@ import {
   FRAME_COLOURS,
   BASE_FINISHES,
   buildRendererConfig,
-} from "./materials.js?v=2";
-import { parseGLB } from "./glb.js?v=2";
-import { ChairStudioRenderer } from "./renderer.js?v=2";
+} from "./materials.js?v=3";
+import { parseGLB } from "./glb.js?v=3";
+import { ChairStudioRenderer } from "./renderer.js?v=3";
 
 (async () => {
   "use strict";
@@ -43,20 +43,19 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     casterStyle: "hollow",
     angle: "hero",
   });
-  const languages = ["pl", "en"];
 
   const change = (current, key, value) =>
     Object.hasOwn(values, key) && values[key].includes(value)
       ? { ...current, [key]: value }
       : current;
 
-  function encode(current, lang) {
+  function encode(current) {
     const digits = keys.map((k) => values[k].indexOf(current[k])).join("");
-    return `#a1-${digits}-${lang}`;
+    return `#a1-${digits}`;
   }
 
   function decode(hash) {
-    const m = /^#a1-([0-9]{9})-(pl|en)$/.exec(hash || "");
+    const m = /^#a1-([0-9]{9})(?:-(?:en|pl))?$/.exec(hash || "");
     if (!m) return null;
     const out = {};
     for (const [i, k] of keys.entries()) {
@@ -64,15 +63,13 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
       if (idx >= values[k].length) return null;
       out[k] = values[k][idx];
     }
-    return { state: out, language: m[2] };
+    return out;
   }
 
   const byId = (id) => document.getElementById(id);
   const all = (sel) => [...document.querySelectorAll(sel)];
   const listen = (id, fn) => byId(id).addEventListener("click", fn);
 
-  const texts = all("[data-en]").map((el) => [el, el.textContent, el.dataset.en]);
-  const labels = all("[data-label]").map((el) => [el, el.getAttribute("aria-label"), el.dataset.label]);
   const tabs = all('[role="tab"]');
   const poses = all(".poses button");
   const projects = all(".project");
@@ -85,17 +82,15 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
   const gallery = byId("gallery");
 
   const initial = decode(location.hash);
-  let state = initial ? initial.state : { ...defaults };
-  let language = initial?.language || "pl";
+  let state = initial ? initial : { ...defaults };
   let renderer = null;
   let metricsData = null;
   let activeProject = 0;
   let toastTimer = null;
 
-  const t = (pl, en) => (language === "pl" ? pl : en);
   const colourName = (field, hex) => {
     const item = PALETTES[field]?.find((c) => c.hex === hex);
-    return item ? (language === "pl" ? item.pl : item.en) : hex;
+    return item ? item.en : hex;
   };
 
   function toast(text) {
@@ -108,7 +103,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
 
   function invalidateLink() {
     if (!/^#a1-/.test(location.hash)) return;
-    if (location.hash === encode(state, language)) return;
+    if (location.hash === encode(state)) return;
     try {
       history.replaceState(null, "", location.pathname + location.search);
     } catch {
@@ -140,7 +135,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     const expanded = studio.classList.contains("expanded");
     const button = byId("expand");
     button.setAttribute("aria-pressed", String(expanded));
-    button.setAttribute("aria-label", expanded ? t("Zmniejsz widok", "Exit expanded view") : t("Powiększ widok", "Expand view"));
+    button.setAttribute("aria-label", expanded ? "Exit expanded view" : "Expand view");
     button.title = button.getAttribute("aria-label");
     button.querySelector("use").setAttribute("href", expanded ? "#i-shrink" : "#i-expand");
   }
@@ -149,7 +144,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     if (!metricsData) return;
     const orig = metricsData.before;
     const opt = metricsData.after;
-    const locale = t("pl-PL", "en-GB");
+    const locale = "en-US";
     const percent = new Intl.NumberFormat(locale, {
       style: "percent",
       maximumFractionDigits: 1,
@@ -168,22 +163,9 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     showSplit();
   }
 
-  function translate(lang) {
-    language = lang;
-    document.documentElement.lang = lang;
-    document.title = "Aero 05 — " + t("Konfigurator 3D", "3D configurator");
-    for (const code of languages) byId(code).setAttribute("aria-pressed", String(code === lang));
-    for (const [el, pl, en] of texts) el.textContent = t(pl, en);
-    for (const [el, pl, en] of labels) el.setAttribute("aria-label", t(pl, en));
-    for (const tool of all(".tool")) tool.title = tool.getAttribute("aria-label");
-    for (const input of all(".palette input")) {
-      const lbl = colourName(input.name, input.value);
-      input.setAttribute("aria-label", lbl);
-      input.parentElement.title = lbl;
-    }
-    sync();
-    syncExpand();
-    syncComparison();
+  for (const tool of all(".tool")) {
+    const lbl = tool.getAttribute("aria-label");
+    if (lbl) tool.title = lbl;
   }
 
   // Build circular swatches dynamically
@@ -195,6 +177,8 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
       radio.type = "radio";
       radio.name = field;
       radio.value = entry.hex;
+      radio.setAttribute("aria-label", entry.en);
+      label.title = entry.en;
       const swatch = document.createElement("span");
       swatch.className = "swatch";
       swatch.style.setProperty("--tone", entry.hex);
@@ -278,19 +262,17 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     renderer?.setAutoSpin(false);
     sync();
     pose("reset");
-    toast(t("Przywrócono ustawienia początkowe.", "Default configuration restored."));
+    toast("Default configuration restored.");
   });
-
-  for (const code of languages) listen(code, () => translate(code));
 
   window.addEventListener("hashchange", () => {
     const restored = decode(location.hash);
     if (!restored) {
-      if (location.hash) toast(t("Nieprawidłowy kod konfiguracji.", "Invalid configuration code."));
+      if (location.hash) toast("Invalid configuration code.");
       return;
     }
-    state = restored.state;
-    translate(restored.language);
+    state = restored;
+    sync();
     pose(state.angle);
     if (saveDialog.open) fillSummary();
   });
@@ -302,7 +284,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     const baseText = `${variant("baseStyle")} · ${colourName("baseFinish", state.baseFinish)}`;
     return [
       [byId("seatLabel").textContent, `${colourName("seat", state.seat)} · ${seatMatText}`, state.seat],
-      [byId("backLabel").textContent, `${colourName("back", state.back)} · ${t("Siatka", "Mesh")}`, state.back],
+      [byId("backLabel").textContent, `${colourName("back", state.back)} · Mesh`, state.back],
       [byId("frameLabel").textContent, colourName("frame", state.frame), state.frame],
       [byId("headrestLabel").textContent, variant("headrest"), null],
       [byId("baseLabel").textContent, baseText, state.baseFinish],
@@ -328,14 +310,14 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     }
     const local = !["http:", "https:"].includes(location.protocol);
     byId("shareLabel").textContent = local
-      ? t("Kod do wklejenia po adresie pliku", "Code to append to the file address")
-      : t("Link do konfiguracji", "Configuration link");
-    byId("address").value = (local ? "" : location.origin + location.pathname) + encode(state, language);
+      ? "Code to append to the file address"
+      : "Configuration link";
+    byId("address").value = (local ? "" : location.origin + location.pathname) + encode(state);
   }
 
   listen("save", () => {
     fillSummary();
-    const hash = encode(state, language);
+    const hash = encode(state);
     if (location.hash !== hash) {
       try {
         history.replaceState(null, "", hash);
@@ -351,11 +333,11 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     const field = byId("address");
     try {
       await navigator.clipboard.writeText(field.value);
-      byId("message").textContent = t("Skopiowano do schowka.", "Copied to clipboard.");
+      byId("message").textContent = "Copied to clipboard.";
     } catch {
       field.focus();
       field.select();
-      byId("message").textContent = t("Skopiuj zaznaczony tekst ręcznie.", "Copy the selected text manually.");
+      byId("message").textContent = "Copy the selected text manually.";
     }
   });
 
@@ -363,28 +345,28 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     const lines = items().map(([label, value, tone]) =>
       label + " — " + value + (tone ? ` (${tone.toUpperCase()})` : "")
     );
-    const tris = renderer ? renderer.getActiveTriangleCount() : 51754;
+    const tris = renderer ? renderer.getActiveTriangleCount() : 61240;
     const text = [
-      "Aero 05 — Konfigurator 3D Demo",
-      t("Podsumowanie konfiguracji", "Configuration summary"),
+      "Aero 05 — 3D Configurator Demo",
+      "Configuration summary",
       "",
       ...lines,
-      `${t("Aktywne trójkąty", "Active triangles")} — ${tris}`,
+      `Active triangles — ${tris}`,
       "",
       byId("modelNote").textContent,
       "",
-      encode(state, language),
+      encode(state),
     ].join("\r\n");
     const blob = new Blob(["\uFEFF", text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "Aero-05-" + encode(state, language).slice(4) + ".txt";
+    a.download = "Aero-05-" + encode(state).slice(4) + ".txt";
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 15000);
-    byId("message").textContent = t("Przygotowano plik TXT.", "File ready — TXT.");
+    byId("message").textContent = "File ready — TXT.";
   });
 
   const compactHeader = matchMedia("(max-width: 860px)");
@@ -404,7 +386,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     byId("afterLabel").hidden = value > 68;
     compareRange.setAttribute(
       "aria-valuetext",
-      t(`Przed ${value}%, po ${100 - value}%`, `Before ${value}%, after ${100 - value}%`)
+      `Before ${value}%, after ${100 - value}%`
     );
   }
   compareRange.addEventListener("input", showSplit);
@@ -465,10 +447,11 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     window.scrollTo({ top: 0, behavior: scrollMode() });
   });
 
-  translate(language);
+  sync();
+  syncExpand();
   markPose(initial ? state.angle : "hero");
   if (!initial && /^#a1-/.test(location.hash)) {
-    toast(t("Nieprawidłowy kod. Wyświetlamy wariant początkowy.", "Invalid code. Showing default configuration."));
+    toast("Invalid code. Showing default configuration.");
   }
 
   // Test helper hook matching DEMO harness auditability
@@ -489,7 +472,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
       hasDownloadPng: Boolean(byId("snapshot")),
       hasDownloadGlb: Boolean(byId("model")),
       state: { ...state },
-      language,
+      language: "en",
     }),
     setCamera: (view) => renderer?.setCameraView(view, true),
   };
@@ -509,9 +492,9 @@ import { ChairStudioRenderer } from "./renderer.js?v=2";
     renderer.onSpinStop = () => byId("spin").setAttribute("aria-pressed", "false");
 
     const [metricsResp, glbResp, aoImg] = await Promise.all([
-      fetch("assets/metrics.json?v=2"),
-      fetch("assets/aero05_optimized.glb?v=2"),
-      loadImageUrl("assets/aero05_ao.png?v=2"),
+      fetch("assets/metrics.json?v=3"),
+      fetch("assets/aero05_optimized.glb?v=3"),
+      loadImageUrl("assets/aero05_ao.png?v=3"),
     ]);
     if (!metricsResp.ok) throw new Error(`metrics.json HTTP ${metricsResp.status}`);
     if (!glbResp.ok) throw new Error(`aero05_optimized.glb HTTP ${glbResp.status}`);

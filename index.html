@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Aero 05 — Konfigurator 3D</title>
+  <title>Aero 05 — 3D configurator</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23a34e32' d='M2 7.8 15 1.4l9.4 4.7-13 6.5zM2 10.7l9.4 4.7v15.3L2 26zM14 15.4l13-6.5v7.5L14 23zM14 25.9l15.7-7.8 4.3 2.2v6.2L18.3 34.3 14 32.2z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="js/app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script type="module" src="js/app.js?v=3"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -37,30 +37,25 @@
   <header class="masthead">
     <div class="wordmark">
       <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M2 7.8 15 1.4l9.4 4.7-13 6.5zM2 10.7l9.4 4.7v15.3L2 26zM14 15.4l13-6.5v7.5L14 23zM14 25.9l15.7-7.8 4.3 2.2v6.2L18.3 34.3 14 32.2z"/></svg>
-      <span data-en="3D configurator">Konfigurator 3D</span>
+      <span>3D configurator</span>
       <span class="badge">Demo</span>
     </div>
-    <nav aria-label="Nawigacja" data-label="Navigation">
+    <nav aria-label="Navigation">
       <button id="compare" aria-haspopup="dialog" aria-controls="compareDialog">
         <svg aria-hidden="true"><use href="#i-compare"/></svg>
-        <span data-en="Compare GLB models">Porównaj modele GLB</span>
+        <span>Compare GLB models</span>
       </button>
-      <button class="work-link" id="toWork"><span data-en="Selected work">Wybrane prace</span><svg><use href="#i-down"/></svg></button>
-      <div class="language" role="group" aria-label="Język" data-label="Language">
-        <button id="pl" aria-pressed="true" lang="pl" aria-label="Polski">PL</button>
-        <span aria-hidden="true">/</span>
-        <button id="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
-      </div>
+      <button class="work-link" id="toWork"><span>Selected work</span><svg><use href="#i-down"/></svg></button>
     </nav>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="product">
-      <div class="studio" id="studio" role="region" aria-label="Podgląd 3D" data-label="3D preview">
-        <canvas id="chair" tabindex="0" aria-label="Model fotela parametrycznego Aero 05" data-label="3D model of the Aero 05 parametric office chair"></canvas>
+      <div class="studio" id="studio" role="region" aria-label="3D preview">
+        <canvas id="chair" tabindex="0" aria-label="3D model of the Aero 05 parametric office chair"></canvas>
         <div class="stage-loader" id="stageLoader" role="status" aria-live="polite">
           <div class="loader-dot"></div>
-          <span data-en="Loading Aero 05 studio…">Wczytywanie studia Aero 05…</span>
+          <span>Loading Aero 05 studio…</span>
         </div>
         <div class="studio-top">
           <div class="hint">
@@ -70,47 +65,47 @@
               <path d="M 19.2 21.4 L 22.6 24.2 L 19.0 26.8" />
               <path d="M 27.0 23.9 C 38.8 23.2 42.5 18.2 38.5 15.2" />
             </svg>
-            <span data-en="Drag to orbit · Scroll to zoom">Przeciągnij, aby obrócić · Kółko: przybliż</span>
+            <span>Drag to orbit · Scroll to zoom</span>
           </div>
-          <button class="round tool" id="expand" aria-label="Powiększ widok" data-label="Expand view" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+          <button class="round tool" id="expand" aria-label="Expand view" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
         </div>
         <div class="toolbar">
-          <div class="poses" role="group" aria-label="Widok" data-label="View">
+          <div class="poses" role="group" aria-label="View">
             <button data-pose="hero" aria-pressed="true">3/4</button>
-            <button data-pose="front" data-en="Front" aria-pressed="false">Przód</button>
-            <button data-pose="side" data-en="Side" aria-pressed="false">Bok</button>
-            <button data-pose="back" data-en="Back" aria-pressed="false">Tył</button>
-            <button data-pose="detail" data-en="Detail" aria-pressed="false">Detal</button>
+            <button data-pose="front" aria-pressed="false">Front</button>
+            <button data-pose="side" aria-pressed="false">Side</button>
+            <button data-pose="back" aria-pressed="false">Back</button>
+            <button data-pose="detail" aria-pressed="false">Detail</button>
           </div>
-          <div class="zoom" role="group" aria-label="Sterowanie kamerą" data-label="Camera controls">
-            <button class="round tool" id="spin" aria-label="Obrót automatyczny" data-label="Turntable" aria-pressed="false"><svg><use href="#i-spin"/></svg></button>
-            <button class="round tool" data-zoom="out" aria-label="Oddal" data-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
-            <button class="round tool" data-zoom="in" aria-label="Przybliż" data-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
-            <button class="round tool" data-pose="reset" aria-label="Wyśrodkuj model" data-label="Reset camera"><svg><use href="#i-home"/></svg></button>
+          <div class="zoom" role="group" aria-label="Camera controls">
+            <button class="round tool" id="spin" aria-label="Turntable" aria-pressed="false"><svg><use href="#i-spin"/></svg></button>
+            <button class="round tool" data-zoom="out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+            <button class="round tool" data-zoom="in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+            <button class="round tool" data-pose="reset" aria-label="Reset camera"><svg><use href="#i-home"/></svg></button>
           </div>
         </div>
         <img id="reference" alt="" hidden>
-        <p id="unavailable" hidden role="alert" data-en="3D unavailable. Reference image only. You can still save a summary.">Widok 3D niedostępny. Zdjęcie poglądowe. Nadal możesz zapisać opis.</p>
+        <p id="unavailable" hidden role="alert">3D unavailable. Reference image only. You can still save a summary.</p>
       </div>
 
       <div class="panel">
         <div class="titleblock">
-          <p class="eyebrow" data-en="Parametric mesh chair">Parametryczny fotel siatkowy</p>
+          <p class="eyebrow">Parametric mesh chair</p>
           <h1 id="product">Aero <span>05</span></h1>
         </div>
-        <div class="tabs" role="tablist" aria-label="Konfiguracja" data-label="Configuration">
-          <button role="tab" id="finish" aria-selected="true" aria-controls="finishes" data-en="Finishes">Wykończenie</button>
-          <button role="tab" id="options" aria-selected="false" aria-controls="equipment" tabindex="-1" data-en="Architecture">Podzespoły</button>
+        <div class="tabs" role="tablist" aria-label="Configuration">
+          <button role="tab" id="finish" aria-selected="true" aria-controls="finishes">Finishes</button>
+          <button role="tab" id="options" aria-selected="false" aria-controls="equipment" tabindex="-1">Architecture</button>
         </div>
         <section class="tabbody" id="finishes" role="tabpanel" aria-labelledby="finish">
           <div class="choice">
             <div class="line">
-              <h2 id="seatLabel" data-en="Seat">Siedzisko</h2>
+              <h2 id="seatLabel">Seat</h2>
               <label class="fabric">
-                <select id="fabric" aria-label="Materiał siedziska" data-label="Seat material">
-                  <option value="weave" data-en="Woven">Splot</option>
-                  <option value="plain" data-en="Smooth">Gładka</option>
-                  <option value="leather" data-en="Leather">Skóra</option>
+                <select id="fabric" aria-label="Seat material">
+                  <option value="weave">Woven</option>
+                  <option value="plain">Smooth</option>
+                  <option value="leather">Leather</option>
                 </select>
                 <svg><use href="#i-angle"/></svg>
               </label>
@@ -120,15 +115,15 @@
           </div>
           <div class="choice">
             <div class="line">
-              <h2 id="backLabel" data-en="Backrest">Oparcie</h2>
-              <span class="material" data-en="Mesh">Siatka</span>
+              <h2 id="backLabel">Backrest</h2>
+              <span class="material">Mesh</span>
               <span class="value" id="backValue"></span>
             </div>
             <div class="palette" id="back" role="radiogroup" aria-labelledby="backLabel"></div>
           </div>
           <div class="choice">
             <div class="line">
-              <h2 id="frameLabel" data-en="Frame & Y-Spine">Stelaż</h2>
+              <h2 id="frameLabel">Frame &amp; Y-Spine</h2>
               <span class="value" id="frameValue"></span>
             </div>
             <div class="palette" id="frame" role="radiogroup" aria-labelledby="frameLabel"></div>
@@ -136,86 +131,86 @@
         </section>
         <section class="tabbody" id="equipment" role="tabpanel" aria-labelledby="options" hidden>
           <div class="choice">
-            <h2 id="headrestLabel" data-en="Headrest">Zagłówek</h2>
+            <h2 id="headrestLabel">Headrest</h2>
             <div class="variants" role="radiogroup" aria-labelledby="headrestLabel">
-              <label><input type="radio" name="headrest" value="on" checked><span data-en="Included">Z zagłówkiem</span></label>
-              <label><input type="radio" name="headrest" value="off"><span data-en="None">Bez zagłówka</span></label>
+              <label><input type="radio" name="headrest" value="on" checked><span>Included</span></label>
+              <label><input type="radio" name="headrest" value="off"><span>None</span></label>
             </div>
           </div>
           <div class="choice">
             <div class="line">
-              <h2 id="baseLabel" data-en="5-Star Base">Podstawa</h2>
+              <h2 id="baseLabel">5-Star Base</h2>
               <span class="value" id="baseFinishValue"></span>
             </div>
             <div class="variants" role="radiogroup" aria-labelledby="baseLabel">
-              <label><input type="radio" name="baseStyle" value="arch" checked><span data-en="Sculpted Arch">Łukowa (Arch)</span></label>
-              <label><input type="radio" name="baseStyle" value="linear"><span data-en="Flat Blade">Płaska (Blade)</span></label>
+              <label><input type="radio" name="baseStyle" value="arch" checked><span>Sculpted Arch</span></label>
+              <label><input type="radio" name="baseStyle" value="linear"><span>Flat Blade</span></label>
             </div>
-            <div class="palette compact" id="baseFinish" role="radiogroup" aria-label="Wykończenie podstawy" data-label="Base finish"></div>
+            <div class="palette compact" id="baseFinish" role="radiogroup" aria-label="Base finish"></div>
           </div>
           <div class="choice">
-            <h2 id="castersLabel" data-en="Casters">Kółka</h2>
+            <h2 id="castersLabel">Casters</h2>
             <div class="variants" role="radiogroup" aria-labelledby="castersLabel">
-              <label><input type="radio" name="casterStyle" value="hollow" checked><span data-en="Hollow Hub">Otwarte (Hollow)</span></label>
-              <label><input type="radio" name="casterStyle" value="hooded"><span data-en="Hooded">Zabudowane</span></label>
+              <label><input type="radio" name="casterStyle" value="hollow" checked><span>Hollow Hub</span></label>
+              <label><input type="radio" name="casterStyle" value="hooded"><span>Hooded</span></label>
             </div>
           </div>
         </section>
         <div class="actions">
           <button id="save" class="primary">
-            <span data-en="Save configuration">Zapisz konfigurację</span>
+            <span>Save configuration</span>
             <svg><use href="#i-save"/></svg>
           </button>
-          <button id="reset" class="round tool" aria-label="Przywróć ustawienia początkowe" data-label="Reset configuration"><svg><use href="#i-reset"/></svg></button>
+          <button id="reset" class="round tool" aria-label="Reset configuration"><svg><use href="#i-reset"/></svg></button>
         </div>
       </div>
     </section>
 
     <aside class="notice">
       <svg aria-hidden="true"><use href="#i-info"/></svg>
-      <p id="modelNote" data-en="Clean-room parametric CAD studio model with 21 engineered assemblies, hardware-baked 2K Cycles AO, and live geometry swaps (headrest, 5-star base profile, twin casters). Active runtime geometry uses 61,240 triangles with zero exact z-fighting.">Autorski, parametryczny model CAD (21 podzespołów) z wypaloną mapą AO 2K (Cycles GPU) oraz wymiennymi wariantami geometrii: zagłówkiem, podstawą i kółkami. Domyślny wariant używa 61 240 trójkątów przy 0 dokładnych kolizjach z-fighting.</p>
+      <p id="modelNote">Clean-room parametric CAD studio model with 21 engineered assemblies, hardware-baked 2K Cycles AO, and live geometry swaps (headrest, 5-star base profile, twin casters). Active runtime geometry uses 61,240 triangles with zero exact z-fighting.</p>
     </aside>
 
     <section class="work" aria-labelledby="workTitle">
       <div class="line">
-        <h2 id="workTitle" tabindex="-1" data-en="Selected work">Wybrane prace</h2>
-        <button class="round tool" id="toTop" aria-label="Wróć do konfiguratora" data-label="Back to configurator"><svg><use href="#i-up"/></svg></button>
+        <h2 id="workTitle" tabindex="-1">Selected work</h2>
+        <button class="round tool" id="toTop" aria-label="Back to configurator"><svg><use href="#i-up"/></svg></button>
       </div>
       <div class="projects">
         <button class="project">
-          <span class="art"><img src="work/1.webp?v=2" alt="CRS Brick Rowhouse — Cycles AgX studio render" loading="lazy"><svg><use href="#i-expand"/></svg></span>
-          <span class="caption" data-en="CRS Brick Rowhouse">CRS Brick Rowhouse</span>
-          <small data-en="Architectural kit · 36K tris · Cycles AgX studio">Zestaw architektoniczny · 36 tys. trójkątów · studio Cycles AgX</small>
+          <span class="art"><img src="work/1.webp?v=3" alt="CRS Brick Rowhouse — Cycles AgX studio render" loading="lazy"><svg><use href="#i-expand"/></svg></span>
+          <span class="caption">CRS Brick Rowhouse</span>
+          <small>Architectural kit · 36K tris · Cycles AgX studio</small>
         </button>
         <button class="project">
-          <span class="art"><img src="work/2.webp?v=2" alt="Vektor R4 V3 Rally Works — Cycles AgX studio render" loading="lazy"><svg><use href="#i-expand"/></svg></span>
-          <span class="caption" data-en="Vektor R4 V3 · Rally Works">Vektor R4 V3 · Rally Works</span>
-          <small data-en="Automotive CAD/SubD · 3.12M tris · Cycles AgX studio">Model CAD/SubD · 3,12 mln trójkątów · studio Cycles AgX</small>
+          <span class="art"><img src="work/2.webp?v=3" alt="Vektor R4 V3 Rally Works — Cycles AgX studio render" loading="lazy"><svg><use href="#i-expand"/></svg></span>
+          <span class="caption">Vektor R4 V3 · Rally Works</span>
+          <small>Automotive CAD/SubD · 3.12M tris · Cycles AgX studio</small>
         </button>
         <button class="project">
-          <span class="art"><img src="work/3.webp?v=2" alt="Arden R850 Sport — Cycles AgX studio render" loading="lazy"><svg><use href="#i-expand"/></svg></span>
-          <span class="caption" data-en="Arden R850 Sport">Arden R850 Sport</span>
-          <small data-en="Automotive CAD · Cycles AgX studio">Model CAD · materiały proceduralne · studio Cycles AgX</small>
+          <span class="art"><img src="work/3.webp?v=3" alt="Arden R850 Sport — Cycles AgX studio render" loading="lazy"><svg><use href="#i-expand"/></svg></span>
+          <span class="caption">Arden R850 Sport</span>
+          <small>Automotive CAD · Cycles AgX studio</small>
         </button>
       </div>
       <details class="process">
-        <summary data-en="From game interfaces to product choices">Od interfejsów gier do konfiguracji produktów</summary>
+        <summary>From game interfaces to product choices</summary>
         <div>
           <article>
-            <h3 data-en="Keep the camera still">Ten sam kadr</h3>
-            <p data-en="Choose a seat colour, turn the chair sideways and change the base finish. Just as in a game equipment screen, the camera and other choices stay put. You see exactly what changed.">Wybierz kolor siedziska, ustaw fotel bokiem i zmień wykończenie podstawy. Tak jak na ekranie wyposażenia w grze, kadr i pozostałe ustawienia zostają bez zmian. Od razu widać różnicę.</p>
+            <h3>Keep the camera still</h3>
+            <p>Choose a seat colour, turn the chair sideways and change the base finish. Just as in a game equipment screen, the camera and other choices stay put. You see exactly what changed.</p>
           </article>
           <article>
-            <h3 data-en="Split by function">Podział według funkcji</h3>
-            <p data-en="Switching mesh or seat weave updates PBR uniforms without reloading geometry. Switching from the sculpted arch base to the flat blade, toggling the headrest stalk, or swapping caster housings swaps only the owning CAD sub-assemblies and updates floor shadows cleanly.">Zmiana tkaniny czy koloru siatki modyfikuje wyłącznie parametry PBR bez przeładowania sceny. Przełączenie podstawy z łukowej na płaską, dodanie zagłówka lub zmiana kółek wymienia w locie odpowiednie podzespoły CAD i odświeża cienie kontaktowe.</p>
+            <h3>Split by function</h3>
+            <p>Switching mesh or seat weave updates PBR uniforms without reloading geometry. Switching from the sculpted arch base to the flat blade, toggling the headrest stalk, or swapping caster housings swaps only the owning CAD sub-assemblies and updates floor shadows cleanly.</p>
           </article>
           <article>
-            <h3 data-en="Measure the change">Pomiar efektu</h3>
-            <p data-en="In one scene of my Godot game Plug &amp; Prosper, separating stable UI elements cut drawing-script time from 3.90 to 2.14 ms. For a furniture pilot we track asset footprint, zero coplanar overlap, and WebGL2 frame stability across target browsers.">W jednej ze scen mojej gry Plug &amp; Prosper w Godot wydzielenie stałych elementów interfejsu skróciło czas skryptów rysujących z 3,90 do 2,14 ms. W pilotażach 3D mierzymy redukcję trójkątów, czystość siatki i stabilność klatek WebGL2 na docelowych urządzeniach.</p>
+            <h3>Measure the change</h3>
+            <p>In one scene of my Godot game Plug &amp; Prosper, separating stable UI elements cut drawing-script time from 3.90 to 2.14 ms. For a furniture pilot we track asset footprint, zero coplanar overlap, and WebGL2 frame stability across target browsers.</p>
           </article>
         </div>
       </details>
-      <p class="disclaimer" data-en="Clean-room original parametric CAD studies built locally with zero external or client affiliation.">Autorskie studia parametryczne CAD clean-room stworzone lokalnie — bez powiązań z zewnętrznymi markami ani klientami.</p>
+      <p class="disclaimer">Clean-room original parametric CAD studies built locally with zero external or client affiliation.</p>
     </section>
   </main>
 
@@ -223,64 +218,64 @@
     <div class="comparison">
       <div class="line">
         <p class="eyebrow">Aero 05</p>
-        <button class="round tool close" aria-label="Zamknij" data-label="Close"><svg><use href="#i-cross"/></svg></button>
+        <button class="round tool close" aria-label="Close"><svg><use href="#i-cross"/></svg></button>
       </div>
-      <h2 id="compareTitle" data-en="GLB optimisation">Optymalizacja GLB</h2>
-      <p id="compareHint" data-en="Drag the divider to compare CAD master against WebGL2 runtime in the same light.">Przesuń linię, aby porównać model CAD Master z wersją WebGL2 w tym samym świetle.</p>
+      <h2 id="compareTitle">GLB optimisation</h2>
+      <p id="compareHint">Drag the divider to compare CAD master against WebGL2 runtime in the same light.</p>
       <div class="comparison-view">
-        <img data-src="compare/optimized.webp?v=2" alt="">
-        <img data-src="compare/original.webp?v=2" alt="">
-        <span id="beforeLabel" aria-hidden="true" data-en="Before">Przed</span>
-        <span id="afterLabel" aria-hidden="true" data-en="After">Po</span>
+        <img data-src="compare/optimized.webp?v=3" alt="">
+        <img data-src="compare/original.webp?v=3" alt="">
+        <span id="beforeLabel" aria-hidden="true">Before</span>
+        <span id="afterLabel" aria-hidden="true">After</span>
         <div class="divider" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4"/></svg>
         </div>
-        <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="Widoczna część modelu przed optymalizacją" data-label="Visible share of the model before optimisation" aria-describedby="compareHint">
+        <input id="compareRange" type="range" min="0" max="100" value="50" aria-label="Visible share of the model before optimisation" aria-describedby="compareHint">
       </div>
-      <p id="compareError" role="alert" hidden data-en="Comparison images unavailable.">Obrazy porównawcze są niedostępne.</p>
+      <p id="compareError" role="alert" hidden>Comparison images unavailable.</p>
       <table aria-labelledby="compareTitle">
         <thead>
-          <tr><td></td><th scope="col" data-en="Triangles">Trójkąty</th><th scope="col" data-en="GLB file size">Rozmiar GLB</th></tr>
+          <tr><td></td><th scope="col">Triangles</th><th scope="col">GLB file size</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row" data-en="CAD Master">CAD Master</th><td id="originalTriangles"></td><td id="originalSize"></td></tr>
-          <tr><th scope="row" data-en="WebGL2">WebGL2</th><td id="optimizedTriangles"></td><td id="optimizedSize"></td></tr>
+          <tr><th scope="row">CAD Master</th><td id="originalTriangles"></td><td id="originalSize"></td></tr>
+          <tr><th scope="row">WebGL2</th><td id="optimizedTriangles"></td><td id="optimizedSize"></td></tr>
         </tbody>
         <tfoot>
-          <tr><th scope="row" data-en="Reduction">Zmiana</th><td id="triangleReduction"></td><td id="sizeReduction"></td></tr>
+          <tr><th scope="row">Reduction</th><td id="triangleReduction"></td><td id="sizeReduction"></td></tr>
         </tfoot>
       </table>
-      <p class="fineprint" data-en="Both renders use the identical default Aero 05 configuration exported from OpenCASCADE STEP with 5-pass Cycles AO and zero exact z-fighting.">Oba rendery pokazują domyślny wariant Aero 05 z modelu STEP (OpenCASCADE) po optymalizacji meshopt i 5-przebiegowym wypaleniu AO.</p>
+      <p class="fineprint">Both renders use the identical default Aero 05 configuration exported from OpenCASCADE STEP with 5-pass Cycles AO and zero exact z-fighting.</p>
     </div>
   </dialog>
 
   <dialog id="saveDialog" aria-labelledby="saveTitle">
     <div class="line">
       <p class="eyebrow">Aero 05</p>
-      <button class="round tool close" aria-label="Zamknij" data-label="Close"><svg><use href="#i-cross"/></svg></button>
+      <button class="round tool close" aria-label="Close"><svg><use href="#i-cross"/></svg></button>
     </div>
-    <h2 id="saveTitle" data-en="Your configuration">Twoja konfiguracja</h2>
+    <h2 id="saveTitle">Your configuration</h2>
     <dl id="summary"></dl>
     <div class="downloads">
-      <button id="description"><svg><use href="#i-text"/></svg><span data-en="Summary">Opis konfiguracji</span> <small>TXT</small></button>
+      <button id="description"><svg><use href="#i-text"/></svg><span>Summary</span> <small>TXT</small></button>
     </div>
     <div class="share">
-      <label id="shareLabel" for="address" data-en="Configuration link">Link do konfiguracji</label>
+      <label id="shareLabel" for="address">Configuration link</label>
       <div class="line">
         <input id="address" readonly spellcheck="false">
-        <button id="copy" class="primary"><svg><use href="#i-copy"/></svg><span data-en="Copy">Kopiuj</span></button>
+        <button id="copy" class="primary"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
       </div>
     </div>
     <p id="message" role="status"></p>
   </dialog>
 
   <dialog id="gallery" aria-labelledby="currentCaption">
-    <button class="round tool close" aria-label="Zamknij" data-label="Close"><svg><use href="#i-cross"/></svg></button>
+    <button class="round tool close" aria-label="Close"><svg><use href="#i-cross"/></svg></button>
     <img alt="" id="currentImage">
     <div class="line">
-      <button class="round tool" id="previous" aria-label="Poprzednia praca" data-label="Previous project"><svg><use href="#i-left"/></svg></button>
+      <button class="round tool" id="previous" aria-label="Previous project"><svg><use href="#i-left"/></svg></button>
       <p id="currentCaption" aria-live="polite"></p>
-      <button class="round tool" id="next" aria-label="Następna praca" data-label="Next project"><svg><use href="#i-right"/></svg></button>
+      <button class="round tool" id="next" aria-label="Next project"><svg><use href="#i-right"/></svg></button>
     </div>
   </dialog>
   <div id="toast" role="status"></div>
