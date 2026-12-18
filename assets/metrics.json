@@ -3,14 +3,14 @@
   "source": {
     "filename": "aero05_cad_master.glb",
     "step_filename": "aero05_master.step",
-    "step_bytes": 5737795,
-    "sha256": "b45e53ce5c351bb45915aba7885e8929c78232943f0d520b9e6f75c92ecc3787",
+    "step_bytes": 7054417,
+    "sha256": "7d40c9c60407ee2a0a6a3f468b0f1b68b8bb3400a176491e83f85e1d7561b299",
     "redistribution_rights": "clean-room-original-cad"
   },
   "before": {
-    "bytes": 37584536,
-    "triangles": 784734,
-    "vertices": 648796,
+    "bytes": 33489976,
+    "triangles": 979394,
+    "vertices": 539447,
     "meshes": 21,
     "materials": 18,
     "images": 0,
@@ -20,41 +20,41 @@
       "nonunit_normals": 0,
       "zero_normals": 0,
       "nonunit_tangents": 0,
-      "degenerate_tris": 5004,
-      "opposing_normal_tris": 21
+      "degenerate_tris": 400,
+      "opposing_normal_tris": 6
     },
     "bounds_m": {
       "min": [
-        -0.3516,
+        -0.3502,
         0.0,
-        -0.2987
+        -0.298
       ],
       "max": [
-        0.3509,
+        0.3497,
         1.2437,
-        0.364
+        0.3631
       ],
       "size": [
-        0.7025,
+        0.6999,
         1.2437,
-        0.6627
+        0.6611
       ]
     }
   },
   "after": {
     "filename": "aero05_optimized.glb",
-    "sha256": "5a230ae5dc1a50afbeb26f8fa6099363749827f7b7207ce42d05b644e688825f",
-    "ao_sha256": "d5d4e471e71052f2f7b598f6828a416e458a67d62cfe8788d1f4a0fbcd0b7aa7",
-    "bytes": 6167300,
-    "ao_bytes": 1288016,
-    "triangles": 61240,
-    "triangles_all_variants": 72470,
-    "vertices": 86662,
+    "sha256": "569fdae32eef534499053435fe1a76b3d29b12c942a98614fcb516b588b12837",
+    "ao_sha256": "ea6d0dc0cfa39553b13b03af5ef4e37da4f7232f143f4c5d2dbd9475da50af90",
+    "bytes": 5563428,
+    "ao_bytes": 903106,
+    "triangles": 73628,
+    "triangles_all_variants": 96227,
+    "vertices": 62580,
     "meshes": 21,
     "materials": 21,
     "images": 1,
     "duplicate_images": 0,
-    "texture_bytes": 1288016,
+    "texture_bytes": 903106,
     "hygiene": {
       "nonunit_normals": 0,
       "zero_normals": 0,
@@ -63,35 +63,40 @@
       "opposing_normal_tris": 0
     },
     "z_fighting": {
-      "same_facing_under_0_5mm": 2,
+      "same_facing_under_0_5mm": 13,
       "same_facing_exact_under_0_05mm": 0,
-      "opposite_facing_flush_under_0_5mm": 279,
+      "opposite_facing_flush_under_0_5mm": 558,
       "same_facing_pairs": {
-        "Base_Arch vs Base_Arch": 2
+        "Arm_Brackets vs Arm_Brackets": 4,
+        "Base_Arch vs Base_Arch": 3,
+        "Back_Frame vs Back_Frame": 2,
+        "Lumbar_Support vs Lumbar_Support": 2,
+        "Arm_Pads vs Arm_Pads": 1,
+        "Headrest_Bracket vs Headrest_Bracket": 1
       }
     },
-    "surface_competition_hit_px": 1,
+    "surface_competition_hit_px": 4,
     "bounds_m": {
       "min": [
-        -0.3441,
-        0.0001,
-        -0.2919
+        -0.3445,
+        0.0,
+        -0.2975
       ],
       "max": [
-        0.3435,
-        1.2437,
-        0.3569
+        0.3438,
+        1.2436,
+        0.357
       ],
       "size": [
-        0.6876,
-        1.2437,
-        0.6488
+        0.6883,
+        1.2436,
+        0.6545
       ]
     }
   },
   "deltas": {
-    "bytes_reduction_pct": 83.59,
-    "triangles_reduction_pct": 92.2,
+    "bytes_reduction_pct": 83.39,
+    "triangles_reduction_pct": 92.48,
     "zfight_exact_before": 0,
     "zfight_exact_after": 0
   }

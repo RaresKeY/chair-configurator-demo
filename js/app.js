@@ -6,9 +6,9 @@ import {
   FRAME_COLOURS,
   BASE_FINISHES,
   buildRendererConfig,
-} from "./materials.js?v=3";
-import { parseGLB } from "./glb.js?v=3";
-import { ChairStudioRenderer } from "./renderer.js?v=3";
+} from "./materials.js?v=4";
+import { parseGLB } from "./glb.js?v=4";
+import { ChairStudioRenderer } from "./renderer.js?v=4";
 
 (async () => {
   "use strict";
@@ -345,7 +345,7 @@ import { ChairStudioRenderer } from "./renderer.js?v=3";
     const lines = items().map(([label, value, tone]) =>
       label + " — " + value + (tone ? ` (${tone.toUpperCase()})` : "")
     );
-    const tris = renderer ? renderer.getActiveTriangleCount() : 61240;
+    const tris = renderer ? renderer.getActiveTriangleCount() : 73628;
     const text = [
       "Aero 05 — 3D Configurator Demo",
       "Configuration summary",
@@ -492,9 +492,9 @@ import { ChairStudioRenderer } from "./renderer.js?v=3";
     renderer.onSpinStop = () => byId("spin").setAttribute("aria-pressed", "false");
 
     const [metricsResp, glbResp, aoImg] = await Promise.all([
-      fetch("assets/metrics.json?v=3"),
-      fetch("assets/aero05_optimized.glb?v=3"),
-      loadImageUrl("assets/aero05_ao.png?v=3"),
+      fetch("assets/metrics.json?v=4"),
+      fetch("assets/aero05_optimized.glb?v=4"),
+      loadImageUrl("assets/aero05_ao.webp?v=4"),
     ]);
     if (!metricsResp.ok) throw new Error(`metrics.json HTTP ${metricsResp.status}`);
     if (!glbResp.ok) throw new Error(`aero05_optimized.glb HTTP ${glbResp.status}`);

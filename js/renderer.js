@@ -1,7 +1,7 @@
 // Clean-room zero-dependency WebGL2 Studio PBR + Prefiltered IBL + 2K PCF Shadow + Translucent Mesh Renderer
 
-import { isVariantActive } from "./glb.js?v=3";
-import { getDetailTextureData } from "./materials.js?v=3";
+import { isVariantActive } from "./glb.js?v=4";
+import { getDetailTextureData } from "./materials.js?v=4";
 
 function perspective(fovRad, aspect, near, far) {
   const f = 1 / Math.tan(fovRad * 0.5);
@@ -185,20 +185,23 @@ float sampleShadow(vec4 sc, vec3 N, vec3 L) {
   vec3 p = sc.xyz / sc.w * 0.5 + 0.5;
   if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0) return 1.0;
   float ndl = max(dot(N, L), 0.0);
-  float bias = max(0.0007, 0.0022 * (1.0 - ndl));
+  float bias = max(0.00075, 0.0024 * (1.0 - ndl));
   vec2 texel = vec2(1.0 / 2048.0);
-  const vec2 taps[9] = vec2[9](
-    vec2(0.0, 0.0),
-    vec2(-0.94, 0.34), vec2(0.94, -0.34),
-    vec2(0.34, 0.94),  vec2(-0.34, -0.94),
-    vec2(-1.6, -0.8),  vec2(1.6, 0.8),
-    vec2(-0.8, 1.6),   vec2(0.8, -1.6)
+  const vec2 taps[16] = vec2[16](
+    vec2(-0.94201624, -0.39906216), vec2(0.94558609, -0.76890725),
+    vec2(-0.09418410, -0.92938870), vec2(0.34495938, 0.29387760),
+    vec2(-0.91588581, 0.45771432), vec2(-0.81544232, -0.87912464),
+    vec2(-0.38277543, 0.27676845), vec2(0.97484398, 0.75648379),
+    vec2(0.44323325, -0.97511554), vec2(0.53742981, -0.47373420),
+    vec2(-0.26496911, -0.41893023), vec2(0.79197514, 0.19090188),
+    vec2(-0.24188840, 0.99706507), vec2(-0.81409955, 0.91437590),
+    vec2(0.19984126, 0.78641367), vec2(0.14383161, -0.14100790)
   );
   float sum = 0.0;
-  for (int i = 0; i < 9; i++) {
-    sum += texture(uShadowMap, vec3(p.xy + taps[i] * texel * 1.45, p.z - bias));
+  for (int i = 0; i < 16; i++) {
+    sum += texture(uShadowMap, vec3(p.xy + taps[i] * texel * 2.1, p.z - bias));
   }
-  return sum / 9.0;
+  return sum / 16.0;
 }
 
 float D_GGX(float NoH, float a) {
@@ -619,7 +622,8 @@ function createTextureFromImage(gl, img) {
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, img);
   gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
