@@ -1,7 +1,7 @@
 // Clean-room zero-dependency WebGL2 Studio PBR + Prefiltered IBL + 2K PCF Shadow + Translucent Mesh Renderer
 
-import { isVariantActive } from "./glb.js?v=5";
-import { getDetailTextureData } from "./materials.js?v=5";
+import { isVariantActive } from "./glb.js?v=6";
+import { getDetailTextureData } from "./materials.js?v=6";
 
 function perspective(fovRad, aspect, near, far) {
   const f = 1 / Math.tan(fovRad * 0.5);
