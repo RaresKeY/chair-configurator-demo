@@ -6,9 +6,9 @@ import {
   FRAME_COLOURS,
   BASE_FINISHES,
   buildRendererConfig,
-} from "./materials.js?v=4";
-import { parseGLB } from "./glb.js?v=4";
-import { ChairStudioRenderer } from "./renderer.js?v=4";
+} from "./materials.js?v=5";
+import { parseGLB } from "./glb.js?v=5";
+import { ChairStudioRenderer } from "./renderer.js?v=5";
 
 (async () => {
   "use strict";
@@ -492,9 +492,9 @@ import { ChairStudioRenderer } from "./renderer.js?v=4";
     renderer.onSpinStop = () => byId("spin").setAttribute("aria-pressed", "false");
 
     const [metricsResp, glbResp, aoImg] = await Promise.all([
-      fetch("assets/metrics.json?v=4"),
-      fetch("assets/aero05_optimized.glb?v=4"),
-      loadImageUrl("assets/aero05_ao.webp?v=4"),
+      fetch("assets/metrics.json?v=5"),
+      fetch("assets/aero05_optimized.glb?v=5"),
+      loadImageUrl("assets/aero05_ao.webp?v=5"),
     ]);
     if (!metricsResp.ok) throw new Error(`metrics.json HTTP ${metricsResp.status}`);
     if (!glbResp.ok) throw new Error(`aero05_optimized.glb HTTP ${glbResp.status}`);

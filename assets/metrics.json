@@ -43,13 +43,20 @@
   },
   "after": {
     "filename": "aero05_optimized.glb",
-    "sha256": "569fdae32eef534499053435fe1a76b3d29b12c942a98614fcb516b588b12837",
+    "sha256": "634244670ef1ae74ab29b1e8e0df6bf4f3dfbfb8a9c78246a6f8d417736bced5",
     "ao_sha256": "ea6d0dc0cfa39553b13b03af5ef4e37da4f7232f143f4c5d2dbd9475da50af90",
-    "bytes": 5563428,
+    "bytes": 2453748,
+    "gzip_bytes": 1803901,
+    "gzip_9_bytes": 1670668,
     "ao_bytes": 903106,
     "triangles": 73628,
     "triangles_all_variants": 96227,
-    "vertices": 62580,
+    "vertices": 76929,
+    "quantized": true,
+    "extensions": [
+      "KHR_mesh_quantization"
+    ],
+    "max_pos_step_mm": 0.01068,
     "meshes": 21,
     "materials": 21,
     "images": 1,
@@ -78,24 +85,24 @@
     "surface_competition_hit_px": 4,
     "bounds_m": {
       "min": [
-        -0.3445,
+        -0.3502,
         0.0,
-        -0.2975
+        -0.298
       ],
       "max": [
-        0.3438,
+        0.3497,
         1.2436,
-        0.357
+        0.3631
       ],
       "size": [
-        0.6883,
+        0.6999,
         1.2436,
-        0.6545
+        0.6611
       ]
     }
   },
   "deltas": {
-    "bytes_reduction_pct": 83.39,
+    "bytes_reduction_pct": 92.67,
     "triangles_reduction_pct": 92.48,
     "zfight_exact_before": 0,
     "zfight_exact_after": 0

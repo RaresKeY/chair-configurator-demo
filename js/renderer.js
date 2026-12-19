@@ -1,7 +1,7 @@
 // Clean-room zero-dependency WebGL2 Studio PBR + Prefiltered IBL + 2K PCF Shadow + Translucent Mesh Renderer
 
-import { isVariantActive } from "./glb.js?v=4";
-import { getDetailTextureData } from "./materials.js?v=4";
+import { isVariantActive } from "./glb.js?v=5";
+import { getDetailTextureData } from "./materials.js?v=5";
 
 function perspective(fovRad, aspect, near, far) {
   const f = 1 / Math.tan(fovRad * 0.5);
@@ -60,18 +60,26 @@ function mul4(a, b) {
 }
 
 function normalMat3(m) {
+  // Column-major upper 3x3: col0=(a00,a01,a02), col1=(a10,a11,a12), col2=(a20,a21,a22)
   const a00 = m[0], a01 = m[1], a02 = m[2];
   const a10 = m[4], a11 = m[5], a12 = m[6];
   const a20 = m[8], a21 = m[9], a22 = m[10];
-  const b01 = a22 * a11 - a12 * a21;
-  const b11 = -a22 * a10 + a12 * a20;
-  const b21 = a21 * a10 - a11 * a20;
-  const det = a00 * b01 + a01 * b11 + a02 * b21 || 1;
-  const inv = 1 / det;
+  // Cofactors of A; column-major (A^-1)^T = cof(A) / det
+  const c00 = a11 * a22 - a21 * a12;
+  const c10 = a20 * a12 - a10 * a22;
+  const c20 = a10 * a21 - a20 * a11;
+  const c01 = a21 * a02 - a01 * a22;
+  const c11 = a00 * a22 - a20 * a02;
+  const c21 = a20 * a01 - a00 * a21;
+  const c02 = a01 * a12 - a11 * a02;
+  const c12 = a10 * a02 - a00 * a12;
+  const c22 = a00 * a11 - a10 * a01;
+  const det = a00 * c00 + a10 * c01 + a20 * c02;
+  const inv = det !== 0 ? 1 / det : 1;
   return new Float32Array([
-    b01 * inv, (-a22 * a01 + a02 * a21) * inv, (a12 * a01 - a02 * a11) * inv,
-    b11 * inv, (a22 * a00 - a02 * a20) * inv, (-a12 * a00 + a02 * a10) * inv,
-    b21 * inv, (-a21 * a00 + a01 * a20) * inv, (a11 * a00 - a01 * a10) * inv,
+    c00 * inv, c10 * inv, c20 * inv,
+    c01 * inv, c11 * inv, c21 * inv,
+    c02 * inv, c12 * inv, c22 * inv,
   ]);
 }
 
@@ -116,7 +124,8 @@ void main() {
   vec4 wp = uModel * vec4(aPosition, 1.0);
   vWorldPos = wp.xyz;
   vNormal = normalize(uNormalMat * aNormal);
-  vTangent = vec4(normalize(uNormalMat * aTangent.xyz), aTangent.w);
+  // Tangents transform by mat3(uModel) (not inverse-transpose) under non-uniform node scale.
+  vTangent = vec4(normalize(mat3(uModel) * aTangent.xyz), aTangent.w);
   vUV = aUV;
   vUV1 = aUV1;
   vShadowCoord = uLightVP * wp;
