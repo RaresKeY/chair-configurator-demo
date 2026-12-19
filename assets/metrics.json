@@ -43,15 +43,15 @@
   },
   "after": {
     "filename": "aero05_optimized.glb",
-    "sha256": "b5260270572598b2d7fbba6511edc52832617adc51ab9d9e4af7b9194a05afd6",
+    "sha256": "d011cc254595bb86f48fe209eb27ec34b0e84408a4327ea86414dccfdaeca3e0",
     "ao_sha256": "ea6d0dc0cfa39553b13b03af5ef4e37da4f7232f143f4c5d2dbd9475da50af90",
-    "bytes": 1662632,
-    "gzip_bytes": 1197191,
-    "gzip_9_bytes": 1120023,
+    "bytes": 1653676,
+    "gzip_bytes": 1193162,
+    "gzip_9_bytes": 1116328,
     "ao_bytes": 903106,
-    "triangles": 43244,
-    "triangles_all_variants": 59645,
-    "vertices": 53112,
+    "triangles": 42381,
+    "triangles_all_variants": 58826,
+    "vertices": 52943,
     "quantized": true,
     "extensions": [
       "KHR_mesh_quantization"
@@ -102,8 +102,8 @@
     }
   },
   "deltas": {
-    "bytes_reduction_pct": 95.04,
-    "triangles_reduction_pct": 95.58,
+    "bytes_reduction_pct": 95.06,
+    "triangles_reduction_pct": 95.67,
     "zfight_exact_before": 0,
     "zfight_exact_after": 0
   }
